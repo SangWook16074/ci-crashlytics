@@ -1,0 +1,26 @@
+# Enforces the branch flow on pull requests.
+name: branch-policy
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions: {}
+jobs:
+  flow:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          ok=0
+          case "$BASE" in
+            main)    [[ "$HEAD" =~ ^(release/[0-9]+\.[0-9]+\.[0-9]+|hotfix/.+)$ ]] && ok=1 ;;
+            develop) [[ "$HEAD" =~ ^(feature/.+|fix/.+|release/.+|hotfix/.+|main)$ ]] && ok=1 ;;
+            release/*) [[ "$HEAD" =~ ^(fix/.+|hotfix/.+)$ ]] && ok=1 ;;
+            *) ok=1 ;;
+          esac
+          if [ $ok = 0 ]; then
+            echo "::error::'$HEAD' -> '$BASE' is not allowed. See docs/branching.md"
+            exit 1
+          fi
+          echo "'$HEAD' -> '$BASE' OK"

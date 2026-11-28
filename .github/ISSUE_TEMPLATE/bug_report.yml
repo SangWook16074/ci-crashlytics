@@ -1,0 +1,39 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A `fix/<issue>-<title>` branch is created from `develop` automatically.
+        If this must ship to users right away, a maintainer adds the `hotfix` label, which creates `hotfix/<issue>-<title>` from `main` instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened?"
+      description: "Include the ci-crashlytics report (text or JSON) if you have one."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect?"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "ci-crashlytics version"
+      placeholder: "\"v0.1.1\""
+    validations:
+      required: true
+  - type: input
+    id: runner
+    attributes:
+      label: "Runner"
+      placeholder: "\"ubuntu-24.04 GitHub-hosted / self-hosted / container job\""
+  - type: textarea
+    id: workflow
+    attributes:
+      label: "Minimal workflow"
+      render: yaml

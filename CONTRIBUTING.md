@@ -1,5 +1,7 @@
 # Contributing
 
+Work is issue-driven: open an issue, and a branch is created for you (`feature/`, `fix/` or `hotfix/`). Open the PR into the branch it came from (`develop`, or `main` for hotfixes). Full flow, release steps and SemVer rules: [docs/branching.md](docs/branching.md).
+
 ```sh
 make test          # unit + scenario tests (no root, no Docker)
 make scenarios     # destructive OOM/kill scenarios in disposable Docker containers

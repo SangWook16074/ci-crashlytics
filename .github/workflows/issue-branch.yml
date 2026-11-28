@@ -1,0 +1,41 @@
+# Creates a working branch for every new issue:
+#   enhancement / default -> feature/<n>-<slug>  from develop
+#   bug                   -> fix/<n>-<slug>      from develop
+#   hotfix (label)        -> hotfix/<n>-<slug>   from main
+name: issue-branch
+on:
+  issues:
+    types: [opened, labeled]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  branch:
+    if: github.event.action == 'opened' || github.event.label.name == 'hotfix'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUM: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+        run: |
+          set -euo pipefail
+          slug=$(printf '%s' "$TITLE" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40 | sed -E 's/-+$//')
+          [ -n "$slug" ] || slug=issue
+          case ",$LABELS," in
+            *,hotfix,*) prefix=hotfix; base=main ;;
+            *,bug,*)    prefix=fix;    base=develop ;;
+            *)          prefix=feature; base=develop ;;
+          esac
+          branch="$prefix/$NUM-$slug"
+          if gh api "repos/$REPO/git/ref/heads/$branch" >/dev/null 2>&1; then echo "$branch exists"; exit 0; fi
+          sha=$(gh api "repos/$REPO/git/ref/heads/$base" -q .object.sha)
+          gh api "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$sha" >/dev/null
+          gh issue comment "$NUM" --repo "$REPO" --body "Branch created: \`$branch\` (from \`$base\`)
+
+          \`\`\`sh
+          git fetch origin && git switch $branch
+          \`\`\`
+          Open the PR into \`$base\`$( [ $prefix = hotfix ] && echo ' (then merge \`main\` back into \`develop\`)' ) with \`Closes #$NUM\`."

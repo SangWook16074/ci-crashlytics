@@ -1,0 +1,36 @@
+# Push a SemVer tag (vX.Y.Z) on main to publish a release.
+name: release
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - name: validate tag
+        run: |
+          V=${GITHUB_REF_NAME#v}
+          [ "$(cat VERSION)" = "$V" ] || { echo "::error::VERSION file ($(cat VERSION)) != tag ($V)"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::tag must point to a commit on main"; exit 1; }
+          grep -q "^## $V" CHANGELOG.md || { echo "::error::CHANGELOG.md has no '## $V' section"; exit 1; }
+      - run: go test ./...
+      - name: build and verify committed binaries
+        run: |
+          make build VERSION="$(cat VERSION)"
+          git diff --exit-code --stat bin/
+          (cd bin && sha256sum ci-crashlytics-linux-* > SHA256SUMS)
+      - name: release notes
+        run: awk -v v="## $(cat VERSION)" '$0==v{p=1;next} /^## /{p=0} p' CHANGELOG.md > notes.md
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "$GITHUB_REF_NAME" bin/ci-crashlytics-linux-* bin/SHA256SUMS --title "$GITHUB_REF_NAME" --notes-file notes.md
+      - name: move major tag (v0, v1, ...)
+        run: |
+          MAJOR="v$(cat VERSION | cut -d. -f1)"
+          git tag -f "$MAJOR" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$MAJOR"

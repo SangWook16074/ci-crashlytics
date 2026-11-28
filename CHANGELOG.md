@@ -1,5 +1,11 @@
 # Changelog
 
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
+
+## Unreleased
+- Repository workflow: git-flow branches, issue-to-branch automation, branch policy check, tag-driven releases.
+- Reproducible builds (`toolchain go1.27.4`, `-buildvcs=false`).
+
 ## 0.1.1
 - analyze-run: do not cite our own post-step report from job logs; strip `##[error]` prefixes.
 

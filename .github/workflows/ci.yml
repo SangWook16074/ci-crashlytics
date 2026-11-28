@@ -1,5 +1,8 @@
 name: ci
-on: [push, pull_request]
+on:
+  push:
+    branches: [main, develop, "release/**", "hotfix/**"]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -11,5 +14,9 @@ jobs:
         with: { go-version-file: go.mod }
       - run: go vet ./...
       - run: go test -race ./...
-      - run: make build && git diff --exit-code --stat bin/ || echo "::warning::committed binaries are out of date; run make build"
       - run: node --check action/main.js && node --check action/post.js
+      - name: committed binaries are up to date
+        run: |
+          V=$(cat VERSION)
+          make build VERSION="$V"
+          git diff --exit-code --stat bin/ || { echo "::error::bin/ is stale: run 'make build VERSION=$V' and commit"; exit 1; }
