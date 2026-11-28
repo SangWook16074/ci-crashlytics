@@ -1,0 +1,4 @@
+test/docker/results/
+/fakeresults-data/
+.omc/
+.claude/

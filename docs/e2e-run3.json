@@ -1,0 +1,1004 @@
+[
+  {
+    "failure_type": "SYSTEM_OOM",
+    "confidence": "PROBABLE",
+    "summary": "Runner died while memory was critical (99.0% used at last sample).",
+    "evidence": [
+      "/proc/vmstat oom_kill delta during observation: 0.",
+      "cgroup memory.events delta: oom=0 oom_kill=0.",
+      "GitHub reported that the runner stopped responding or was shut down (\"received a shutdown signal\" / \"lost communication\").",
+      "The collector did not stop gracefully (no final checkpoint): the VM/runner probably died.",
+      "Peak observed memory: 99.0% at 04:09:32Z; last observed: 99.0%.",
+      "Used-memory trend over the last observed minute: +11720 MB/min.",
+      "Last memory PSI: some avg10=84.6 full avg10=83.2.",
+      "Job log: ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled."
+    ],
+    "limitations": [
+      "Values are the last OBSERVED sample, not the exact moment of failure.",
+      "No kernel OOM record was recovered; OOM is inferred from the last sample."
+    ],
+    "recommendations": [
+      "If memory use is expected, use a larger runner (this one had 7.7 GiB)."
+    ],
+    "workflow": "e2e",
+    "job": "system-oom",
+    "failed_step": "Run ci-crashlytics run -- python3 -c \"",
+    "job_url": "https://github.com/SangWook16074/ci-crashlytics-e2e/actions/runs/46106159176/job/140859268915",
+    "job_conclusion": "failure",
+    "samples": 19,
+    "first_sample": "2026-11-28T04:08:56.804942178Z",
+    "last_sample": "2026-11-28T04:09:32.80665872Z",
+    "collector_stopped_gracefully": false,
+    "gap_last_sample_to_job_end": "7s",
+    "mem_total_kb": 8122092,
+    "memory_scope": "host",
+    "memory_limit_kb": 8122092,
+    "last_used_kb": 8043380,
+    "host_peak_used_pct": 99,
+    "last_used_pct": 99,
+    "last_available_kb": 78712,
+    "peak_used_pct": 99,
+    "peak_at": "2026-11-28T04:09:32.80665872Z",
+    "last_psi_some_avg10": 84.57,
+    "last_psi_full_avg10": 83.25,
+    "used_trend_mb_per_min": 11720.4,
+    "top_processes_at_peak": [
+      {
+        "pid": 2081,
+        "ppid": 2076,
+        "name": "python3",
+        "cmd": "python3",
+        "kind": "python",
+        "rss_kb": 7354396,
+        "oom_score": 1584,
+        "oom_score_adj": 500
+      },
+      {
+        "pid": 1867,
+        "ppid": 1862,
+        "name": "provjobd3468844",
+        "cmd": "provjobd3468844347",
+        "rss_kb": 98400,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1922,
+        "ppid": 1898,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 49684,
+        "oom_score": 671,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1275,
+        "ppid": 1143,
+        "name": "ExtHandler",
+        "cmd": "python3",
+        "rss_kb": 41640,
+        "oom_score": 668,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1898,
+        "ppid": 1850,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 31212,
+        "oom_score": 669,
+        "oom_score_adj": 0
+      }
+    ],
+    "top_processes_at_last_sample": [
+      {
+        "pid": 2081,
+        "ppid": 2076,
+        "name": "python3",
+        "cmd": "python3",
+        "kind": "python",
+        "rss_kb": 7354396,
+        "oom_score": 1584,
+        "oom_score_adj": 500
+      },
+      {
+        "pid": 1867,
+        "ppid": 1862,
+        "name": "provjobd3468844",
+        "cmd": "provjobd3468844347",
+        "rss_kb": 98400,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1922,
+        "ppid": 1898,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 49684,
+        "oom_score": 671,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1275,
+        "ppid": 1143,
+        "name": "ExtHandler",
+        "cmd": "python3",
+        "rss_kb": 41640,
+        "oom_score": 668,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1898,
+        "ppid": 1850,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 31212,
+        "oom_score": 669,
+        "oom_score_adj": 0
+      }
+    ],
+    "collector_max_rss_kb": 13968,
+    "collector_avg_cpu_pct_of_one_core": 0.5555290669728978
+  },
+  {
+    "failure_type": "APPLICATION_HEAP_OOM",
+    "confidence": "CONFIRMED",
+    "summary": "A runtime reported an out-of-memory error: FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+    "evidence": [
+      "/proc/vmstat oom_kill delta during observation: 0.",
+      "cgroup memory.events delta: oom=0 oom_kill=0.",
+      "Output: FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+      "Output: A runtime reported an out-of-memory error: FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+      "Wrapped command \"node\" exited with code 134 (aborted).",
+      "Peak observed memory: 15.2% at 04:09:01Z; last observed: 15.2%.",
+      "Last memory PSI: some avg10=0.0 full avg10=0.0."
+    ],
+    "limitations": [
+      "Values are the last OBSERVED sample, not the exact moment of failure."
+    ],
+    "recommendations": [
+      "The process hit its own heap limit, not the machine's. Raise the runtime heap limit (-Xmx / --max-old-space-size) only if the runner has free memory; otherwise reduce memory use.",
+      "If memory use is expected, use a larger runner (this one had 7.7 GiB)."
+    ],
+    "workflow": "e2e",
+    "job": "heap-oom",
+    "failed_step": "Run ci-crashlytics run -- node --max-old-space-size=64 -e \"const a=[]; while(true) a.push(new Array(1e6).fill(1.5));\"",
+    "job_url": "https://github.com/SangWook16074/ci-crashlytics-e2e/actions/runs/46106159176/job/140859269057",
+    "job_conclusion": "failure",
+    "samples": 3,
+    "first_sample": "2026-11-28T04:08:58.561823515Z",
+    "last_sample": "2026-11-28T04:09:01.668476575Z",
+    "collector_stopped_gracefully": true,
+    "gap_last_sample_to_job_end": "3s",
+    "mem_total_kb": 8122092,
+    "memory_scope": "host",
+    "memory_limit_kb": 8122092,
+    "last_used_kb": 1237272,
+    "host_peak_used_pct": 15.2,
+    "last_used_pct": 15.2,
+    "last_available_kb": 6884820,
+    "peak_used_pct": 15.2,
+    "peak_at": "2026-11-28T04:09:01.668476575Z",
+    "last_psi_some_avg10": 0,
+    "last_psi_full_avg10": 0,
+    "used_trend_mb_per_min": 0,
+    "top_processes_at_peak": [
+      {
+        "pid": 1977,
+        "ppid": 1972,
+        "name": "provjobd3105141",
+        "cmd": "provjobd3105141581",
+        "rss_kb": 132656,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 2043,
+        "ppid": 2023,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 125752,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 2023,
+        "ppid": 1961,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 95880,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1233,
+        "ppid": 1,
+        "name": "dockerd",
+        "cmd": "dockerd",
+        "kind": "docker",
+        "rss_kb": 83500,
+        "oom_score": 338,
+        "oom_score_adj": -500
+      },
+      {
+        "pid": 913,
+        "ppid": 1,
+        "name": "php-fpm8.5",
+        "cmd": "php-fpm.conf)",
+        "rss_kb": 55524,
+        "oom_score": 669,
+        "oom_score_adj": 0
+      }
+    ],
+    "top_processes_at_last_sample": [
+      {
+        "pid": 1977,
+        "ppid": 1972,
+        "name": "provjobd3105141",
+        "cmd": "provjobd3105141581",
+        "rss_kb": 132656,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 2043,
+        "ppid": 2023,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 125752,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 2023,
+        "ppid": 1961,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 95880,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1233,
+        "ppid": 1,
+        "name": "dockerd",
+        "cmd": "dockerd",
+        "kind": "docker",
+        "rss_kb": 83500,
+        "oom_score": 338,
+        "oom_score_adj": -500
+      },
+      {
+        "pid": 913,
+        "ppid": 1,
+        "name": "php-fpm8.5",
+        "cmd": "php-fpm.conf)",
+        "rss_kb": 55524,
+        "oom_score": 669,
+        "oom_score_adj": 0
+      }
+    ],
+    "collector_max_rss_kb": 14216,
+    "collector_avg_cpu_pct_of_one_core": 1.2875592873573078
+  },
+  {
+    "failure_type": "SYSTEM_OOM",
+    "confidence": "PROBABLE",
+    "summary": "Runner died while memory was critical (98.7% used at last sample).",
+    "evidence": [
+      "/proc/vmstat oom_kill delta during observation: 0.",
+      "cgroup memory.events delta: oom=0 oom_kill=0.",
+      "GitHub reported that the runner stopped responding or was shut down (\"received a shutdown signal\" / \"lost communication\").",
+      "The collector did not stop gracefully (no final checkpoint): the VM/runner probably died.",
+      "Peak observed memory: 98.7% at 04:09:53Z; last observed: 98.7%.",
+      "Used-memory trend over the last observed minute: +7506 MB/min.",
+      "Last memory PSI: some avg10=81.7 full avg10=80.9.",
+      "Job log: ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled."
+    ],
+    "limitations": [
+      "Values are the last OBSERVED sample, not the exact moment of failure.",
+      "No kernel OOM record was recovered; OOM is inferred from the last sample."
+    ],
+    "recommendations": [
+      "If memory use is expected, use a larger runner (this one had 7.7 GiB)."
+    ],
+    "workflow": "e2e",
+    "job": "runner-oom-killed",
+    "failed_step": "Run for p in $(pgrep -f 'Runner.Worker|Runner.Listener'); do echo 1000 | sudo tee /proc/$p/oom_score_adj; done",
+    "job_url": "https://github.com/SangWook16074/ci-crashlytics-e2e/actions/runs/46106159176/job/140859269063",
+    "job_conclusion": "failure",
+    "samples": 29,
+    "first_sample": "2026-11-28T04:08:57.951623222Z",
+    "last_sample": "2026-11-28T04:09:53.953559249Z",
+    "collector_stopped_gracefully": false,
+    "gap_last_sample_to_job_end": "4s",
+    "mem_total_kb": 8122092,
+    "memory_scope": "host",
+    "memory_limit_kb": 8122092,
+    "last_used_kb": 8017048,
+    "host_peak_used_pct": 98.7,
+    "last_used_pct": 98.7,
+    "last_available_kb": 105044,
+    "peak_used_pct": 98.7,
+    "peak_at": "2026-11-28T04:09:53.953559249Z",
+    "last_psi_some_avg10": 81.68,
+    "last_psi_full_avg10": 80.9,
+    "used_trend_mb_per_min": 7506.2,
+    "top_processes_at_peak": [
+      {
+        "pid": 2123,
+        "ppid": 2113,
+        "name": "python3",
+        "cmd": "python3",
+        "kind": "python",
+        "rss_kb": 7362644,
+        "oom_score": 1612,
+        "oom_score_adj": 500
+      },
+      {
+        "pid": 1888,
+        "ppid": 1884,
+        "name": "provjobd2888314",
+        "cmd": "provjobd2888314854",
+        "rss_kb": 90316,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1956,
+        "ppid": 1935,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 42584,
+        "oom_score": 1337,
+        "oom_score_adj": 1000
+      },
+      {
+        "pid": 1200,
+        "ppid": 1069,
+        "name": "ExtHandler",
+        "cmd": "python3",
+        "rss_kb": 40376,
+        "oom_score": 668,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 823,
+        "ppid": 1,
+        "name": "php-fpm8.5",
+        "cmd": "php-fpm.conf)",
+        "rss_kb": 36100,
+        "oom_score": 668,
+        "oom_score_adj": 0
+      }
+    ],
+    "top_processes_at_last_sample": [
+      {
+        "pid": 2123,
+        "ppid": 2113,
+        "name": "python3",
+        "cmd": "python3",
+        "kind": "python",
+        "rss_kb": 7362644,
+        "oom_score": 1612,
+        "oom_score_adj": 500
+      },
+      {
+        "pid": 1888,
+        "ppid": 1884,
+        "name": "provjobd2888314",
+        "cmd": "provjobd2888314854",
+        "rss_kb": 90316,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1956,
+        "ppid": 1935,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 42584,
+        "oom_score": 1337,
+        "oom_score_adj": 1000
+      },
+      {
+        "pid": 1200,
+        "ppid": 1069,
+        "name": "ExtHandler",
+        "cmd": "python3",
+        "rss_kb": 40376,
+        "oom_score": 668,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 823,
+        "ppid": 1,
+        "name": "php-fpm8.5",
+        "cmd": "php-fpm.conf)",
+        "rss_kb": 36100,
+        "oom_score": 668,
+        "oom_score_adj": 0
+      }
+    ],
+    "collector_max_rss_kb": 14524,
+    "collector_avg_cpu_pct_of_one_core": 0.39284356150460986
+  },
+  {
+    "failure_type": "NO_FAILURE_DETECTED",
+    "confidence": "CONFIRMED",
+    "summary": "The job succeeded.",
+    "evidence": [
+      "/proc/vmstat oom_kill delta during observation: 0.",
+      "cgroup memory.events delta: oom=0 oom_kill=0.",
+      "Wrapped command \"bash\" exited with code 0.",
+      "Peak observed memory: 10.6% at 04:09:01Z; last observed: 10.0%.",
+      "Used-memory trend over the last observed minute: -87 MB/min.",
+      "Last memory PSI: some avg10=0.0 full avg10=0.0."
+    ],
+    "limitations": [
+      "Values are the last OBSERVED sample, not the exact moment of failure."
+    ],
+    "recommendations": null,
+    "workflow": "e2e",
+    "job": "normal",
+    "job_url": "https://github.com/SangWook16074/ci-crashlytics-e2e/actions/runs/46106159176/job/140859269087",
+    "job_conclusion": "success",
+    "samples": 17,
+    "first_sample": "2026-11-28T04:08:57.015124315Z",
+    "last_sample": "2026-11-28T04:09:27.353762914Z",
+    "collector_stopped_gracefully": true,
+    "gap_last_sample_to_job_end": "3s",
+    "mem_total_kb": 8122092,
+    "memory_scope": "host",
+    "memory_limit_kb": 8122092,
+    "last_used_kb": 811360,
+    "host_peak_used_pct": 10.6,
+    "last_used_pct": 10,
+    "last_available_kb": 7310732,
+    "peak_used_pct": 10.6,
+    "peak_at": "2026-11-28T04:09:01.01523078Z",
+    "last_psi_some_avg10": 0,
+    "last_psi_full_avg10": 0,
+    "used_trend_mb_per_min": -87.2,
+    "top_processes_at_peak": [
+      {
+        "pid": 1925,
+        "ppid": 1907,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 126160,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1875,
+        "ppid": 1870,
+        "name": "provjobd6734108",
+        "cmd": "provjobd673410800",
+        "rss_kb": 115388,
+        "oom_score": 673,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1907,
+        "ppid": 1858,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 96260,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1135,
+        "ppid": 1,
+        "name": "dockerd",
+        "cmd": "dockerd",
+        "kind": "docker",
+        "rss_kb": 83032,
+        "oom_score": 338,
+        "oom_score_adj": -500
+      },
+      {
+        "pid": 809,
+        "ppid": 1,
+        "name": "php-fpm8.5",
+        "cmd": "php-fpm.conf)",
+        "rss_kb": 55652,
+        "oom_score": 669,
+        "oom_score_adj": 0
+      }
+    ],
+    "top_processes_at_last_sample": [
+      {
+        "pid": 1925,
+        "ppid": 1907,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 132432,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1875,
+        "ppid": 1870,
+        "name": "provjobd6734108",
+        "cmd": "provjobd673410800",
+        "rss_kb": 115104,
+        "oom_score": 673,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1907,
+        "ppid": 1858,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 96644,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1135,
+        "ppid": 1,
+        "name": "dockerd",
+        "cmd": "dockerd",
+        "kind": "docker",
+        "rss_kb": 83032,
+        "oom_score": 338,
+        "oom_score_adj": -500
+      },
+      {
+        "pid": 809,
+        "ppid": 1,
+        "name": "php-fpm8.5",
+        "cmd": "php-fpm.conf)",
+        "rss_kb": 55652,
+        "oom_score": 669,
+        "oom_score_adj": 0
+      }
+    ],
+    "collector_max_rss_kb": 15388,
+    "collector_avg_cpu_pct_of_one_core": 0.23072887654987687
+  },
+  {
+    "failure_type": "KILLED_NO_OOM_EVIDENCE",
+    "confidence": "PROBABLE",
+    "summary": "The command was SIGKILLed, but the kernel recorded no OOM kill. Something else killed it (timeout wrapper, test harness, manual kill).",
+    "evidence": [
+      "/proc/vmstat oom_kill delta during observation: 0.",
+      "cgroup memory.events delta: oom=0 oom_kill=0.",
+      "Wrapped command \"bash\" exited with code 137 (killed).",
+      "Peak observed memory: 10.4% at 04:09:01Z; last observed: 10.1%.",
+      "Last memory PSI: some avg10=0.0 full avg10=0.0.",
+      "Job log: ##[error]Process completed with exit code 137.",
+      "Job log: - Wrapped command \"bash\" exited with code 137 (killed)."
+    ],
+    "limitations": [
+      "Values are the last OBSERVED sample, not the exact moment of failure."
+    ],
+    "recommendations": [
+      "Check timeouts or test harnesses that send SIGKILL; memory was not the cause according to kernel counters."
+    ],
+    "workflow": "e2e",
+    "job": "sigkill-no-oom",
+    "failed_step": "Run ci-crashlytics run -- bash -c 'sleep 10; kill -9 $$'",
+    "job_url": "https://github.com/SangWook16074/ci-crashlytics-e2e/actions/runs/46106159176/job/140859269106",
+    "job_conclusion": "failure",
+    "samples": 7,
+    "first_sample": "2026-11-28T04:08:57.98126348Z",
+    "last_sample": "2026-11-28T04:09:08.049980963Z",
+    "collector_stopped_gracefully": true,
+    "gap_last_sample_to_job_end": "3s",
+    "mem_total_kb": 8122084,
+    "memory_scope": "host",
+    "memory_limit_kb": 8122084,
+    "last_used_kb": 820616,
+    "host_peak_used_pct": 10.4,
+    "last_used_pct": 10.1,
+    "last_available_kb": 7301468,
+    "peak_used_pct": 10.4,
+    "peak_at": "2026-11-28T04:09:01.981396328Z",
+    "last_psi_some_avg10": 0,
+    "last_psi_full_avg10": 0,
+    "used_trend_mb_per_min": 0,
+    "top_processes_at_peak": [
+      {
+        "pid": 1875,
+        "ppid": 1871,
+        "name": "provjobd7408465",
+        "cmd": "provjobd740846557",
+        "rss_kb": 127292,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1950,
+        "ppid": 1930,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 126928,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1930,
+        "ppid": 1859,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 97304,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1177,
+        "ppid": 1,
+        "name": "dockerd",
+        "cmd": "dockerd",
+        "kind": "docker",
+        "rss_kb": 83432,
+        "oom_score": 338,
+        "oom_score_adj": -500
+      },
+      {
+        "pid": 818,
+        "ppid": 1,
+        "name": "php-fpm8.5",
+        "cmd": "php-fpm.conf)",
+        "rss_kb": 55844,
+        "oom_score": 670,
+        "oom_score_adj": 0
+      }
+    ],
+    "top_processes_at_last_sample": [
+      {
+        "pid": 1950,
+        "ppid": 1930,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 129616,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1875,
+        "ppid": 1871,
+        "name": "provjobd7408465",
+        "cmd": "provjobd740846557",
+        "rss_kb": 115456,
+        "oom_score": 673,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1930,
+        "ppid": 1859,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 97304,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1177,
+        "ppid": 1,
+        "name": "dockerd",
+        "cmd": "dockerd",
+        "kind": "docker",
+        "rss_kb": 83432,
+        "oom_score": 338,
+        "oom_score_adj": -500
+      },
+      {
+        "pid": 818,
+        "ppid": 1,
+        "name": "php-fpm8.5",
+        "cmd": "php-fpm.conf)",
+        "rss_kb": 55844,
+        "oom_score": 670,
+        "oom_score_adj": 0
+      }
+    ],
+    "collector_max_rss_kb": 14388,
+    "collector_avg_cpu_pct_of_one_core": 0.49658757517449353
+  },
+  {
+    "failure_type": "UNKNOWN",
+    "confidence": "UNKNOWN",
+    "summary": "Data stopped abruptly without memory evidence.",
+    "evidence": [
+      "/proc/vmstat oom_kill delta during observation: 0.",
+      "cgroup memory.events delta: oom=0 oom_kill=0.",
+      "The collector did not stop gracefully (no final checkpoint): the VM/runner probably died.",
+      "Peak observed memory: 41.8% at 04:09:23Z; last observed: 41.6%.",
+      "Used-memory trend over the last observed minute: +3392 MB/min.",
+      "Last memory PSI: some avg10=0.0 full avg10=0.0."
+    ],
+    "limitations": [
+      "Values are the last OBSERVED sample, not the exact moment of failure."
+    ],
+    "recommendations": null,
+    "workflow": "e2e",
+    "job": "vm-death",
+    "job_url": "https://github.com/SangWook16074/ci-crashlytics-e2e/actions/runs/46106159176/job/140859269127",
+    "samples": 23,
+    "first_sample": "2026-11-28T04:08:57.718514329Z",
+    "last_sample": "2026-11-28T04:09:41.71874307Z",
+    "collector_stopped_gracefully": false,
+    "mem_total_kb": 8121080,
+    "memory_scope": "host",
+    "memory_limit_kb": 8121080,
+    "last_used_kb": 3382196,
+    "host_peak_used_pct": 41.8,
+    "last_used_pct": 41.6,
+    "last_available_kb": 4738884,
+    "peak_used_pct": 41.8,
+    "peak_at": "2026-11-28T04:09:23.718632706Z",
+    "last_psi_some_avg10": 0,
+    "last_psi_full_avg10": 0,
+    "used_trend_mb_per_min": 3392.4,
+    "top_processes_at_peak": [
+      {
+        "pid": 2188,
+        "ppid": 2187,
+        "name": "python3",
+        "cmd": "python3",
+        "kind": "python",
+        "rss_kb": 2569228,
+        "oom_score": 1152,
+        "oom_score_adj": 500
+      },
+      {
+        "pid": 1965,
+        "ppid": 1960,
+        "name": "provjobd2066978",
+        "cmd": "provjobd2066978427",
+        "rss_kb": 144432,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 2034,
+        "ppid": 2014,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 139620,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 2014,
+        "ppid": 1944,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 96680,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1220,
+        "ppid": 1,
+        "name": "dockerd",
+        "cmd": "dockerd",
+        "kind": "docker",
+        "rss_kb": 82656,
+        "oom_score": 338,
+        "oom_score_adj": -500
+      }
+    ],
+    "top_processes_at_last_sample": [
+      {
+        "pid": 2188,
+        "ppid": 2187,
+        "name": "python3",
+        "cmd": "python3",
+        "kind": "python",
+        "rss_kb": 2569228,
+        "oom_score": 1152,
+        "oom_score_adj": 500
+      },
+      {
+        "pid": 2034,
+        "ppid": 2014,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 138484,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1965,
+        "ppid": 1960,
+        "name": "provjobd2066978",
+        "cmd": "provjobd2066978427",
+        "rss_kb": 113052,
+        "oom_score": 673,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 2014,
+        "ppid": 1944,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 96680,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1220,
+        "ppid": 1,
+        "name": "dockerd",
+        "cmd": "dockerd",
+        "kind": "docker",
+        "rss_kb": 82656,
+        "oom_score": 338,
+        "oom_score_adj": -500
+      }
+    ],
+    "collector_max_rss_kb": 15088,
+    "collector_avg_cpu_pct_of_one_core": 0.27272585491852774
+  },
+  {
+    "failure_type": "APPLICATION_HEAP_OOM",
+    "confidence": "CONFIRMED",
+    "summary": "A runtime reported an out-of-memory error: FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+    "evidence": [
+      "/proc/vmstat oom_kill delta during observation: 0.",
+      "cgroup memory.events delta: oom=0 oom_kill=0.",
+      "Output: FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+      "Peak observed memory: 17.1% at 04:09:00Z; last observed: 17.1%.",
+      "Last memory PSI: some avg10=0.0 full avg10=0.0."
+    ],
+    "limitations": [
+      "Values are the last OBSERVED sample, not the exact moment of failure."
+    ],
+    "recommendations": [
+      "The process hit its own heap limit, not the machine's. Raise the runtime heap limit (-Xmx / --max-old-space-size) only if the runner has free memory; otherwise reduce memory use.",
+      "If memory use is expected, use a larger runner (this one had 7.7 GiB)."
+    ],
+    "workflow": "e2e",
+    "job": "heap-oom-unwrapped",
+    "failed_step": "Run node --max-old-space-size=64 -e \"const a=[]; while(true) a.push(new Array(1e6).fill(1.5));\"",
+    "job_url": "https://github.com/SangWook16074/ci-crashlytics-e2e/actions/runs/46106159176/job/140859269177",
+    "job_conclusion": "failure",
+    "samples": 3,
+    "first_sample": "2026-11-28T04:08:57.717294898Z",
+    "last_sample": "2026-11-28T04:09:00.266342994Z",
+    "collector_stopped_gracefully": true,
+    "gap_last_sample_to_job_end": "3s",
+    "mem_total_kb": 8122092,
+    "memory_scope": "host",
+    "memory_limit_kb": 8122092,
+    "last_used_kb": 1389560,
+    "host_peak_used_pct": 17.1,
+    "last_used_pct": 17.1,
+    "last_available_kb": 6732532,
+    "peak_used_pct": 17.1,
+    "peak_at": "2026-11-28T04:09:00.266342994Z",
+    "last_psi_some_avg10": 0,
+    "last_psi_full_avg10": 0,
+    "used_trend_mb_per_min": 0,
+    "top_processes_at_peak": [
+      {
+        "pid": 1938,
+        "ppid": 1919,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 129580,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1881,
+        "ppid": 1877,
+        "name": "provjobd2157871",
+        "cmd": "provjobd2157871574",
+        "rss_kb": 110860,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1919,
+        "ppid": 1866,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 97192,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1122,
+        "ppid": 1,
+        "name": "dockerd",
+        "cmd": "dockerd",
+        "kind": "docker",
+        "rss_kb": 82760,
+        "oom_score": 338,
+        "oom_score_adj": -500
+      },
+      {
+        "pid": 822,
+        "ppid": 1,
+        "name": "php-fpm8.5",
+        "cmd": "php-fpm.conf)",
+        "rss_kb": 55580,
+        "oom_score": 669,
+        "oom_score_adj": 0
+      }
+    ],
+    "top_processes_at_last_sample": [
+      {
+        "pid": 1938,
+        "ppid": 1919,
+        "name": "Runner.Worker",
+        "cmd": "Runner.Worker Runner.Worker",
+        "kind": "runner",
+        "rss_kb": 129580,
+        "oom_score": 674,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1881,
+        "ppid": 1877,
+        "name": "provjobd2157871",
+        "cmd": "provjobd2157871574",
+        "rss_kb": 110860,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1919,
+        "ppid": 1866,
+        "name": "Runner.Listener",
+        "cmd": "Runner.Listener Runner.Listener",
+        "kind": "runner",
+        "rss_kb": 97192,
+        "oom_score": 672,
+        "oom_score_adj": 0
+      },
+      {
+        "pid": 1122,
+        "ppid": 1,
+        "name": "dockerd",
+        "cmd": "dockerd",
+        "kind": "docker",
+        "rss_kb": 82760,
+        "oom_score": 338,
+        "oom_score_adj": -500
+      },
+      {
+        "pid": 822,
+        "ppid": 1,
+        "name": "php-fpm8.5",
+        "cmd": "php-fpm.conf)",
+        "rss_kb": 55580,
+        "oom_score": 669,
+        "oom_score_adj": 0
+      }
+    ],
+    "collector_max_rss_kb": 13800,
+    "collector_avg_cpu_pct_of_one_core": 1.56921323151056
+  }
+]

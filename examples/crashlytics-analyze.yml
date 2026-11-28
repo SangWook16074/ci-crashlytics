@@ -1,0 +1,16 @@
+# Must live on the default branch.
+name: crashlytics
+on:
+  workflow_run:
+    workflows: [Android Build]
+    types: [completed]
+permissions:
+  actions: read
+  checks: read
+  contents: read
+jobs:
+  analyze:
+    if: github.event.workflow_run.conclusion != 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: SangWook16074/ci-crashlytics/analyze@v0

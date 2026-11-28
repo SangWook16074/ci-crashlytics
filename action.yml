@@ -1,0 +1,45 @@
+name: CI Crashlytics
+description: Know why your runner died. Crash-resistant memory/OOM diagnostics for GitHub Actions.
+author: ci-crashlytics contributors
+branding:
+  icon: activity
+  color: red
+inputs:
+  interval:
+    description: Sampling interval in seconds.
+    default: "2"
+  warning-threshold:
+    description: Memory used percent treated as pressure (checkpoints become more frequent).
+    default: "85"
+  checkpoint-interval:
+    description: Seconds between artifact checkpoints under normal conditions.
+    default: "15"
+  pressure-checkpoint-interval:
+    description: Seconds between artifact checkpoints under memory pressure.
+    default: "4"
+  upload:
+    description: Upload rotating checkpoints as artifacts so data survives runner death.
+    default: "true"
+  retention-days:
+    description: Retention of checkpoint artifacts (days).
+    default: "7"
+  kernel-log:
+    description: "How to read kernel OOM records (auto, dmesg, sudo, off)."
+    default: "auto"
+  protect-collector:
+    description: Use sudo (if passwordless) to lower the collector's oom_score_adj.
+    default: "true"
+  artifact-prefix:
+    description: Prefix of checkpoint artifact names.
+    default: "ci-crashlytics"
+  summary:
+    description: Write the diagnosis to the job summary in the post step.
+    default: "true"
+outputs:
+  dir:
+    description: Collector state directory (also exported as CI_CRASHLYTICS_DIR).
+runs:
+  using: node24
+  main: action/main.js
+  post: action/post.js
+  post-if: always()

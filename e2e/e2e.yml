@@ -1,0 +1,99 @@
+# Destructive end-to-end scenarios. Run ONLY in a disposable test repository.
+name: e2e
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  env-facts:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -x
+          uname -a; nproc; free -m
+          stat -fc %T /sys/fs/cgroup; cat /proc/self/cgroup
+          cat /proc/sys/kernel/dmesg_restrict || true
+          dmesg -k | tail -1 && echo "dmesg: readable" || echo "dmesg: NOT readable without sudo"
+          sudo -n true && echo "sudo: passwordless"
+          cat /proc/pressure/memory || echo "no PSI"
+          grep oom_kill /proc/vmstat
+          ps -eo pid,ppid,rss,comm --sort=-rss | head -15
+
+  normal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with: { checkpoint-interval: "10" }
+      - run: ci-crashlytics run -- bash -c 'for i in $(seq 30); do echo step $i; sleep 1; done'
+
+  heap-oom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+      - run: ci-crashlytics run -- node --max-old-space-size=64 -e "const a=[]; while(true) a.push(new Array(1e6).fill(1.5));"
+
+  heap-oom-unwrapped: # same failure without the wrapper: only analyze-run (job log) can see it
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+      - run: node --max-old-space-size=64 -e "const a=[]; while(true) a.push(new Array(1e6).fill(1.5));"
+
+  system-oom: # kernel OOM killer kills the allocator; runner survives
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+      - run: |
+          ci-crashlytics run -- python3 -c "
+          import time
+          a=[]
+          while True:
+              a.append(b'\x01'*(200<<20)); time.sleep(0.2)
+          "
+
+  sigkill-no-oom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+      - run: ci-crashlytics run -- bash -c 'sleep 10; kill -9 $$'
+
+  runner-oom-killed: # make the kernel pick Runner.Worker as OOM victim -> runner lost
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+      - run: |
+          for p in $(pgrep -f 'Runner.Worker|Runner.Listener'); do echo 1000 | sudo tee /proc/$p/oom_score_adj; done
+          python3 -c "
+          import time
+          a=[]
+          while True:
+              a.append(b'\x01'*(100<<20)); time.sleep(0.3)
+          " &
+          sleep 600
+
+  vm-death: # immediate hard reboot of the VM: nothing local survives
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with: { checkpoint-interval: "10" }
+      - run: |
+          python3 -c "
+          import time
+          a=[]
+          for i in range(25):
+              a.append(b'\x01'*(100<<20)); time.sleep(1)
+          time.sleep(600)
+          " &
+          sleep 45
+          date -u +%FT%T.%NZ
+          echo "KILL_AT=$(date -u +%FT%T.%NZ)"
+          echo 1 | sudo tee /proc/sys/kernel/sysrq >/dev/null
+          echo b | sudo tee /proc/sysrq-trigger

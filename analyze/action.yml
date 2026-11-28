@@ -1,0 +1,34 @@
+name: CI Crashlytics Analyze
+description: Post-mortem analysis of a finished workflow run from its ci-crashlytics checkpoints (runs on a healthy runner).
+inputs:
+  run-id:
+    description: Workflow run to analyze.
+    default: ${{ github.event.workflow_run.id }}
+  workflow:
+    description: Display name of the analyzed workflow.
+    default: ${{ github.event.workflow_run.name }}
+  github-token:
+    description: Token with actions:read and checks:read.
+    default: ${{ github.token }}
+  artifact-prefix:
+    default: ci-crashlytics
+    description: Prefix of checkpoint artifact names.
+  all-jobs:
+    default: "false"
+    description: Also report successful jobs.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        CC_RUN_ID: ${{ inputs.run-id }}
+        CC_WORKFLOW: ${{ inputs.workflow }}
+        CC_PREFIX: ${{ inputs.artifact-prefix }}
+        CC_ALL: ${{ inputs.all-jobs }}
+      run: |
+        case "$(uname -m)" in aarch64|arm64) A=arm64;; *) A=amd64;; esac
+        BIN="${{ github.action_path }}/../bin/ci-crashlytics-linux-$A"
+        chmod +x "$BIN"
+        "$BIN" analyze-run --run-id "$CC_RUN_ID" --workflow "$CC_WORKFLOW" --artifact-prefix "$CC_PREFIX" \
+          --all-jobs="$CC_ALL" --json-out "$RUNNER_TEMP/ci-crashlytics-report.json"
