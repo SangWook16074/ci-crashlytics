@@ -101,6 +101,8 @@ These were all measured, not invented. [hosted] means a GitHub-hosted runner; [l
 | Node heap OOM (wrapped) [local][hosted] | APPLICATION_HEAP_OOM / CONFIRMED |
 | Node heap OOM (not wrapped, from job log) [hosted] | APPLICATION_HEAP_OOM / CONFIRMED |
 | Host OOM, runner shut down [hosted] | SYSTEM_OOM / PROBABLE |
+| Gradle task eats the host, `-Xmx12g` [hosted, via published `@v0`] | SYSTEM_OOM / PROBABLE, top consumer `java [gradle-daemon] -Xmx12g` 7.0 GiB, Gradle jvmargs advice |
+| JVM `java.lang.OutOfMemoryError: Java heap space` [hosted, via published `@v0`] | APPLICATION_HEAP_OOM / CONFIRMED |
 | Runner.Worker killed by OOM [hosted] | SYSTEM_OOM / PROBABLE |
 | `kill -9` without memory pressure [local][hosted] | KILLED_NO_OOM_EVIDENCE / PROBABLE (never OOM) |
 | Collector itself killed [local] | build unaffected (exit 0) |

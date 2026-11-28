@@ -40,3 +40,17 @@ The verdict UNKNOWN is correct: memory was at 41.6% and nothing indicated OOM.
 6. Unwrapped heap OOMs are still CONFIRMED from the job log when the runner survives.
 7. CPU overhead is higher in jobs that last only a few seconds (≈1.3–1.6 %), because fixed start-up work (sudo/dmesg probe, first full scan) dominates. In longer jobs it was 0.2–0.6 %.
 8. **Hard VM reboot (`sysrq b`):** GitHub left the job `in_progress` for over 20 minutes, with no conclusion or annotation. The 23 checkpointed samples were readable through the REST API the whole time.
+
+## Consumer test with the published action (`@v0`)
+The private test repo used `uses: SangWook16074/ci-crashlytics@v0` and `SangWook16074/ci-crashlytics/analyze@v0`, exactly as in the README.
+
+| Job | Result |
+|---|---|
+| `java -Xmx64m` heap OOM (wrapped) | APPLICATION_HEAP_OOM / CONFIRMED |
+| `gradle eat` with `org.gradle.jvmargs=-Xmx12g` | runner got "shutdown signal". The analyzer reported SYSTEM_OOM / PROBABLE: 98.4% used, PSI full 77.6, top consumer `java [gradle-daemon] -Xmx12g` 7.0 GiB, advice to review `org.gradle.jvmargs`; gap 7 s |
+| no checkout, `sleep 20` | NO_FAILURE_DETECTED |
+
+Bug found and fixed:
+- The analyzer read the ci-crashlytics report printed by its own post step back from the job log, which duplicated evidence.
+- It also re-printed `##[error]` prefixes from log lines.
+- `FilterLog` now skips our report block and strips workflow-command prefixes.

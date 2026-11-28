@@ -153,25 +153,48 @@ func (c *Client) LogMatches(ctx context.Context, jobID int64) ([]string, error) 
 		return nil, err
 	}
 	defer resp.Body.Close()
-	sc := bufio.NewScanner(io.LimitReader(resp.Body, 512<<20))
+	return FilterLog(io.LimitReader(resp.Body, 512<<20))
+}
+
+var (
+	reTimestamp = regexp.MustCompile(`^\d{4}-\d\d-\d\dT[0-9:.]+Z `)
+	reCommand   = regexp.MustCompile(`^##\[[a-z-]+\]`)
+)
+
+// FilterLog keeps OOM / runner-lost lines from a job log. It skips the
+// ci-crashlytics report printed by our own post step, so the analyzer does
+// not cite itself as evidence, and strips timestamps and workflow-command
+// prefixes so the lines cannot become annotations when re-printed.
+func FilterLog(r io.Reader) ([]string, error) {
+	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 0, 64*1024), 1<<20)
 	var out []string
+	inReport := false
 	for sc.Scan() && len(out) < 20 {
-		line := sc.Text()
-		_, ok := wrap.MatchLine(line)
+		line := reTimestamp.ReplaceAllString(sc.Text(), "")
+		t := strings.TrimSpace(line)
+		if t == "CI Crashlytics" {
+			inReport = true
+			continue
+		}
+		if inReport {
+			if strings.HasPrefix(t, "Collector overhead") || strings.HasPrefix(t, "##[group]ci-crashlytics") {
+				inReport = false
+			}
+			continue
+		}
+		_, ok := wrap.MatchLine(t)
 		if !ok {
-			ok = runnerLost.MatchString(line)
+			ok = runnerLost.MatchString(t)
 		}
-		if ok {
-			// strip the leading timestamp the log API adds
-			if i := strings.IndexByte(line, ' '); i > 0 && i < 40 && strings.Contains(line[:i], "T") {
-				line = line[i+1:]
-			}
-			if len(line) > 300 {
-				line = line[:300]
-			}
-			out = append(out, strings.TrimSpace(line))
+		if !ok {
+			continue
 		}
+		t = strings.TrimSpace(reCommand.ReplaceAllString(t, ""))
+		if len(t) > 300 {
+			t = t[:300]
+		}
+		out = append(out, t)
 	}
 	return out, sc.Err()
 }
